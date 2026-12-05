@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fde8ef" />
+  <title>¡Feliz Cumpleaños, Neyda Victoria! 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo animado de pétalos suaves y destellos -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Acceso rápido a la canción -->
+  <a
+    id="music-toggle"
+    class="music-btn hidden"
+    href="#song-section"
+    aria-label="Ir a la canción Reik - Pero Te Conocí"
+    title="Reik - Pero Te Conocí"
+  >
+    <span class="music-icon" aria-hidden="true">🎵</span>
+    <span class="music-label">Pero Te Conocí</span>
+  </a>
+
+  <!-- PANTALLA INICIAL: SOBRE ROMÁNTICO -->
+  <main id="intro-screen" class="intro-screen">
+    <div class="intro-content">
+      <p class="intro-kicker">Un detalle hecho con mucho cariño</p>
+      <h1 class="intro-title">Para <span>Neydita</span> 😊</h1>
+      <p class="intro-subtitle">De Sucre hasta Potosí, este pedacito de cariño es para ti</p>
+
+      <button
+        id="open-envelope-btn"
+        class="envelope-wrapper"
+        type="button"
+        aria-label="Abrir carta de cumpleaños"
+      >
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="mini-heart">🌸</span>
+            <p>Feliz Cumpleaños</p>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">
+            <span>♥</span>
+          </div>
+        </div>
+        <span class="tap-hint">Toca el sobre para abrir tu sorpresa</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- EXPERIENCIA PRINCIPAL -->
+  <div id="celebration-content" class="celebration-content hidden">
+    <!-- Hero -->
+    <header class="hero section reveal">
+      <div class="date-pill" id="birthday-date">🌸 5 de Diciembre • Tu Día Especial 🌸</div>
+      <h1 class="hero-title">
+        ¡Feliz Cumpleaños,<br />
+        <span class="highlight-name" id="first-name">Neyda</span>!
+      </h1>
+      <p class="full-name" id="full-name">Neyda Victoria Copa Tellez</p>
+      <p class="hero-lead" id="hero-lead">
+        Aunque hoy estés en Potosí y las cosas en el país no hayan dejado que tu familia venga a
+        festejar contigo en Sucre como estaba planeado, quería abrazarte a la distancia y
+        recordarte que eres una niña muy especial para mí.
+      </p>
+      <a href="#song-section" class="scroll-cue" aria-label="Bajar a escuchar tu canción">
+        <span>Escucha tu canción y descubre cada detalle</span>
+        <span class="arrow">↓</span>
+      </a>
+    </header>
+
+    <!-- Canción dedicada: Reik - Pero Te Conocí -->
+    <section id="song-section" class="section song-section reveal">
+      <div class="glass-card song-card">
+        <span class="section-tag">Una canción para ti</span>
+        <h2>Reik — Pero Te Conocí</h2>
+        <p class="song-quote">
+          “¿Sabes? Nunca había creído en los planes, pero te conocí...<br />
+          Nunca había sentido por nadie lo que por ti sentí.”
+        </p>
+
+        <div class="player-tabs" role="tablist" aria-label="Elegir reproductor">
+          <button
+            type="button"
+            class="player-tab active"
+            id="tab-youtube"
+            data-player="youtube"
+          >
+            ▶ YouTube (Completa)
+          </button>
+          <button
+            type="button"
+            class="player-tab"
+            id="tab-spotify"
+            data-player="spotify"
+          >
+            🎧 Spotify
+          </button>
+        </div>
+
+        <div class="player-frame-wrap" id="youtube-wrap">
+          <iframe
+            id="youtube-iframe"
+            src=""
+            title="Reik - Pero Te Conocí (YouTube)"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="player-frame-wrap spotify-wrap hidden" id="spotify-wrap">
+          <iframe
+            id="spotify-iframe"
+            src="https://open.spotify.com/embed/track/30brAfx64jxQMeUNUgDFaj?utm_source=generator"
+            title="Reik - Pero Te Conocí (Spotify)"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <p class="player-hint">
+          Si no empieza sola, dale ▶ Play para escucharla mientras lees todo 🌸
+        </p>
+      </div>
+    </section>
+
+    <!-- Pastel interactivo -->
+    <section id="cake-section" class="section cake-section reveal">
+      <div class="glass-card cake-card">
+        <span class="section-tag">Primer detalle</span>
+        <h2>Pide un deseo, Neyda</h2>
+        <p class="section-desc">
+          Cierra un momento los ojos, piensa en algo que ilusione tu corazón y toca la vela
+          para soplarla.
+        </p>
+
+        <div
+          class="cake-stage"
+          id="cake-stage"
+          role="button"
+          tabindex="0"
+          aria-label="Soplar la vela del pastel"
+        >
+          <div class="candle-glow" id="candle-glow"></div>
+          <svg class="cake-svg" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Plato -->
+            <ellipse cx="120" cy="196" rx="92" ry="14" fill="rgba(255,255,255,0.75)" stroke="#e4a9ba" stroke-width="1.5" />
+            <!-- Piso inferior -->
+            <rect x="48" y="132" width="144" height="58" rx="14" fill="#f3a9be" />
+            <path d="M48 144 Q66 158 84 144 T120 144 T156 144 T192 144 L192 136 Q192 132 184 132 L56 132 Q48 132 48 136 Z" fill="#fff8fa" />
+            <!-- Piso superior -->
+            <rect x="68" y="88" width="104" height="46" rx="12" fill="#f8bfd0" />
+            <path d="M68 100 Q82 112 96 100 T124 100 T152 100 T172 100 L172 94 Q172 88 164 88 L76 88 Q68 88 68 94 Z" fill="#ffffff" />
+            <!-- Perlitas y fresitas decorativas -->
+            <circle cx="85" cy="120" r="3.2" fill="#e5b887" />
+            <circle cx="118" cy="116" r="3.2" fill="#fff" />
+            <circle cx="149" cy="121" r="3.2" fill="#e5b887" />
+            <circle cx="75" cy="166" r="3.5" fill="#fff" />
+            <circle cx="110" cy="172" r="3.5" fill="#e5b887" />
+            <circle cx="140" cy="164" r="3.5" fill="#fff" />
+            <circle cx="168" cy="170" r="3.5" fill="#e5b887" />
+            <!-- Vela -->
+            <rect x="113" y="50" width="14" height="40" rx="4" fill="#fff3e0" stroke="#e8c391" stroke-width="1" />
+            <path d="M113 60 L127 54 M113 72 L127 66 M113 84 L127 78" stroke="#e4a9ba" stroke-width="2" stroke-linecap="round" />
+            <!-- Mecha -->
+            <line x1="120" y1="50" x2="120" y2="42" stroke="#6d3c50" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Llama -->
+            <g id="candle-flame" class="candle-flame">
+              <path
+                d="M120 14 C128 24, 130 35, 120 42 C110 35, 112 24, 120 14 Z"
+                fill="#ffaa4c"
+              />
+              <path
+                d="M120 21 C124 27, 125 34, 120 39 C115 34, 116 27, 120 21 Z"
+                fill="#fff6b8"
+              />
+            </g>
+            <!-- Humo al apagarse -->
+            <g id="candle-smoke" class="candle-smoke hidden">
+              <path d="M120 40 Q114 30 121 22 T118 6" fill="none" stroke="rgba(142,85,108,0.45)" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M123 38 Q129 28 122 18" fill="none" stroke="rgba(142,85,108,0.28)" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <button id="blow-candle-btn" class="primary-btn" type="button">
+          🕯️ Soplar la vela
+        </button>
+
+        <p id="wish-message" class="wish-message hidden">
+          🌸 ¡Deseo pedido! Ojalá la vida te conceda cada sueño bonito que guardas en tu corazón.
+        </p>
+      </div>
+    </section>
+
+    <!-- Ramo virtual de rosas -->
+    <section class="section bouquet-section reveal">
+      <div class="glass-card bouquet-card">
+        <span class="section-tag">Flores a la distancia</span>
+        <h2>Un ramo para ti</h2>
+        <p class="section-desc">
+          Como hoy estás en Potosí y no puedo dártelas en persona, toca cada rosa de este ramo
+          para descubrir lo que significa para mí.
+        </p>
+
+        <div class="roses-row" id="roses-row"></div>
+
+        <div class="rose-note-box" id="rose-note-box">
+          <p class="rose-note-placeholder" id="rose-note-text">
+            🌷 Toca una rosa para leer su dedicatoria...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarjetas interactivas -->
+    <section class="section cards-section reveal">
+      <div class="section-header">
+        <span class="section-tag">Momentos contigo</span>
+        <h2>Detalles que me enamoran de coincidir contigo</h2>
+        <p class="section-desc">Toca cada tarjeta para descubrir el mensaje</p>
+      </div>
+
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <!-- Carta personalizada -->
+    <section class="section letter-section reveal">
+      <div class="letter-paper">
+        <div class="letter-ornament" aria-hidden="true">✿ ✦ ✿</div>
+        <h2 class="letter-greeting" id="letter-greeting">Querida Neyda,</h2>
+        <div class="letter-body" id="letter-body"></div>
+        <div class="letter-footer">
+          <p class="letter-closing" id="letter-closing">Con todo mi cariño,</p>
+          <p class="letter-signature" id="letter-signature">Adolfo 😊</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vale para su festejo en Sucre -->
+    <section class="section ticket-section reveal">
+      <div class="golden-ticket">
+        <div class="ticket-badge">💌ESPECIAL DE CUMPLEAÑOS</div>
+        <h3>Una salida especial juntos</h3>
+        <p id="voucher-text">
+          Vale por una salida especial juntos en Sucre, en el momento que podamos coincidir. No se donde pero 
+          se que sera especial
+        </p>
+
+        <div class="ticket-details">
+          <div class="ticket-detail-item">
+            <span>Para</span>
+            <strong>Neydita</strong>
+          </div>
+          <div class="ticket-detail-item">
+            <span>De</span>
+            <strong>Adolfo 😊</strong>
+          </div>
+        </div>
+
+        <div class="ticket-divider" aria-hidden="true"></div>
+
+        <button id="accept-voucher-btn" class="ticket-btn" type="button">
+          Aceptar invitación 🌸
+        </button>
+        <p id="voucher-accepted-msg" class="voucher-accepted-msg hidden">
+          ¡Trato hecho, Neydita! Ya quiero que llegue ese día para celebrar tu cumple juntos 💖 — Adolfo 😊
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <p class="final-special-msg">Eres una niña muy especial para mí 💖</p>
+      <p>Hecho con mucho cariño por <strong>Adolfo 😊</strong> para <strong>Neyda Victoria Copa Tellez</strong> 🌸</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
